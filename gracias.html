@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias! | MD Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #1a1a2e; --secondary: #c9a962; --text-gray: #666666; --bg-light: #fafafa; --white: #ffffff; --radius: 4px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, var(--bg-light) 0%, var(--white) 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .container { max-width: 650px; background: var(--white); padding: 60px 50px; border-radius: var(--radius); box-shadow: 0 8px 30px rgba(0,0,0,0.08); text-align: center; }
+        .icon-success { width: 90px; height: 90px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; font-size: 48px; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--primary); margin-bottom: 20px; }
+        .subtitle { font-size: 18px; color: var(--text-gray); margin-bottom: 35px; line-height: 1.7; }
+        .info-box { background: var(--bg-light); padding: 30px; border-radius: var(--radius); border-left: 4px solid var(--secondary); margin-bottom: 35px; text-align: left; }
+        .info-box h3 { font-size: 16px; color: var(--primary); margin-bottom: 15px; }
+        .info-box ul { list-style: none; }
+        .info-box li { padding: 8px 0; color: var(--text-gray); display: flex; align-items: center; gap: 10px; }
+        .info-box li i { color: var(--secondary); }
+        .next-steps { background: var(--primary); color: white; padding: 30px; border-radius: var(--radius); margin-bottom: 35px; }
+        .next-steps h3 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 15px; }
+        .next-steps p { color: rgba(255,255,255,0.85); line-height: 1.7; }
+        .btn { display: inline-block; padding: 16px 40px; background: var(--primary); color: white; text-decoration: none; border-radius: var(--radius); font-weight: 500; margin: 10px; border: 2px solid var(--primary); }
+        .btn:hover { background: transparent; color: var(--primary); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .footer { margin-top: 40px; padding-top: 30px; border-top: 1px solid #e8e8e8; color: var(--text-gray); font-size: 14px; }
+        .footer a { color: var(--secondary); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon-success"><i class="fas fa-check"></i></div>
+        <h1>¡Solicitud Enviada Correctamente!</h1>
+        <p class="subtitle">Gracias por confiar en MD Landing Page. Hemos recibido tu información y nos pondremos en contacto contigo muy pronto.</p>
+        <div class="info-box">
+            <h3>📋 ¿Qué sucede ahora?</h3>
+            <ul>
+                <li><i class="fas fa-check"></i> Revisaremos tu solicitud en las próximas horas</li>
+                <li><i class="fas fa-clock"></i> Tiempo de respuesta: 24-72 horas hábiles</li>
+                <li><i class="fas fa-envelope"></i> Te contactaremos al correo o WhatsApp proporcionado</li>
+            </ul>
+        </div>
+        <div class="next-steps">
+            <h3>🚀 Próximos Pasos</h3>
+            <p>Coordinaremos una reunión inicial para entender tu proyecto y comenzar a construir tu landing page profesional.</p>
+        </div>
+        <div>
+            <a href="/" class="btn">Volver al Inicio</a>
+            <a href="mailto:infocontacto.a@gmail.com" class="btn btn-outline">📧 Contactar por Email</a>
+        </div>
+        <div class="footer">
+            <p>© 2026 MD Landing Page - Santiago de Chile</p>
+            <p style="margin-top: 10px;">¿Preguntas? <a href="mailto:infocontacto.a@gmail.com">infocontacto.a@gmail.com</a></p>
+        </div>
+    </div>
+</body>
+</html>

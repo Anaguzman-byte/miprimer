@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Landing Page | Construye tu empresa desde los cimientos digitales</title>
+    <meta name="description" content="Diseñamos Landing Pages profesionales enfocadas en convertir visitas en clientes reales. Tu base sólida para crecer en internet.">
+    
+    <!-- ✅ FAVICON (Icono en pestaña del navegador) -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === VARIABLES DE COLOR MD === */
+        :root {
+            --brand-red: #E11D48;
+            --brand-red-dark: #9F1239;
+            --navy-dark: #0A192F;
+            --navy: #0b2a4a;
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray-text: #555555;
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+            --shadow-hover: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        /* === RESET Y BASE === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gray-light);
+            color: #333;
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; transition: color 0.3s; }
+        img { max-width: 100%; height: auto; display: block; }
+        ul { list-style: none; }
+
+        /* === NAVBAR === */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 70px;
+            background: var(--navy-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--white);
+        }
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .nav-cta {
+            background: var(--brand-red);
+            color: white !important;
+            padding: 10px 24px !important;
+            border-radius: 50px !important;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);
+        }
+        .nav-cta:hover {
+            background: var(--brand-red-dark);
+            transform: translateY(-2px);
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            padding: 160px 20px 100px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(225,29,72,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+        }
+        .hero p {
+            font-size: clamp(16px, 2.5vw, 20px);
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--brand-red);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(225, 29, 72, 0.4);
+        }
+        .btn-primary:hover {
+            background: var(--brand-red-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(225, 29, 72, 0.5);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 30px;
+        }
+
+        /* === SECCIONES GENERALES === */
+        section {
+            padding: 80px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 900;
+            color: var(--navy-dark);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        .section-title p {
+            font-size: 18px;
+            color: var(--gray-text);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* === SOCIAL PROOF / CASOS === */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .case-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        .case-card:hover {
+            transform: translateY(-5px);
+        }
+        .case-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+        .case-metric {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--brand-red);
+            margin-bottom: 8px;
+        }
+        .case-text {
+            font-size: 15px;
+            color: var(--gray-text);
+        }
+
+        /* === BENEFICIOS === */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+        }
+        .benefit-card {
+            text-align: center;
+            padding: 24px;
+        }
+        .benefit-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+            color: var(--brand-red);
+        }
+        .benefit-title {
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+        }
+        .benefit-desc {
+            font-size: 14px;
+            color: var(--gray-text);
+        }
+
+        /* === PLANES DE PRECIOS === */
+        .plans-section {
+            background: white;
+        }
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            align-items: start;
+        }
+        .plan-card {
+            background: var(--gray-light);
+            border-radius: 24px;
+            padding: 40px 32px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .plan-card.featured {
+            border-color: var(--brand-red);
+            background: white;
+            transform: scale(1.03);
+            box-shadow: var(--shadow-hover);
+        }
+        .plan-card.featured:hover {
+            transform: scale(1.03) translateY(-5px);
+        }
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        .badge-popular {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-red);
+            color: white;
+            padding: 6px 24px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .plan-name {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--navy-dark);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .plan-price {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--brand-red);
+            margin: 16px 0 4px;
+        }
+        .plan-price span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-text);
+        }
+        .plan-maintenance {
+            font-size: 14px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        .plan-features {
+            margin-bottom: 32px;
+        }
+        .plan-features li {
+            padding: 8px 0;
+            font-size: 14px;
+            color: var(--gray-text);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .plan-features li::before {
+            content: "✓";
+            color: var(--brand-red);
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+        .plan-cta {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--navy-dark);
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 13px;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+        .plan-cta:hover {
+            background: var(--navy);
+        }
+        .plan-card.featured .plan-cta {
+            background: var(--brand-red);
+        }
+        .plan-card.featured .plan-cta:hover {
+            background: var(--brand-red-dark);
+        }
+        .plans-note {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            color: var(--gray-text);
+        }
+        .plans-note strong {
+            color: var(--navy-dark);
+        }
+
+        /* === BANNER PERSONALIZADO === */
+        .custom-banner {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+            padding: 60px 30px;
+            border-radius: 24px;
+            text-align: center;
+            color: white;
+            margin: 60px auto;
+            max-width: 900px;
+            position: relative;
+            overflow: hidden;
+        }
+        .custom-banner::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(225,29,72,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .custom-banner h3 {
+            font-size: clamp(24px, 4vw, 32px);
+            font-weight: 900;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 2;
+        }
+        .custom-banner p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* === METODOLOGÍA === */
+        .methodology-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+            text-align: center;
+        }
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: var(--brand-red);
+            color: white;
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .step-title {
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+        }
+        .step-desc {
+            font-size: 14px;
+            color: var(--gray-text);
+        }
+
+        /* === FORMULARIO DE CONTACTO === */
+        .contact-section {
+            background: white;
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--gray-light);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--navy-dark);
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            background: white;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--brand-red);
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .form-submit {
+            width: 100%;
+            background: var(--brand-red);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .form-submit:hover {
+            background: var(--brand-red-dark);
+            transform: translateY(-2px);
+        }
+        .form-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--gray-text);
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: var(--navy-dark);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-brand h3 {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .footer-brand p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+        .footer-links h4 {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--brand-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .footer-links ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-links a {
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--brand-red);
+        }
+        .footer-payments {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-payments p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 12px;
+        }
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            align-items: center;
+        }
+        .payment-badge {
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.1);
+            padding: 6px 16px;
+            border-radius: 20px;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 15px;
+                height: 60px;
+            }
+            .nav-links {
+                display: none; /* Simplificado para móvil */
+            }
+            .hero {
+                padding: 140px 20px 80px;
+            }
+            .hero-ctas {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 320px;
+                justify-content: center;
+            }
+            .plan-card.featured {
+                transform: none;
+            }
+            .plan-card.featured:hover {
+                transform: translateY(-5px);
+            }
+            .contact-form {
+                padding: 30px 20px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-links ul {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <!-- ✅ REEMPLAZA CON TU LOGO REAL -->
+            <img src="/logo-md.png" alt="MD Landing Page" onerror="this.style.display='none'; this.parentElement.innerHTML='🚀 MD'">
+        </a>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#casos">Casos de Éxito</a>
+            <a href="#planes">Planes</a>
+            <a href="#metodologia">Metodología</a>
+            <a href="#contacto" class="nav-cta">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Construye tu empresa desde los cimientos digitales</h1>
+            <p>Diseñamos Landing Pages profesionales enfocadas en convertir visitas en clientes reales. Tu base sólida para crecer en internet comienza aquí.</p>
+            <div class="hero-ctas">
+                <a href="#planes" class="btn-primary">🎯 Ver Planes</a>
+                <a href="#contacto" class="btn-secondary">💬 Cotizar Ahora</a>
+            </div>
+            <div class="trust-badge">
+                ⭐ +200 empresas confían en MD • 4.9/5 estrellas
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF / CASOS DE ÉXITO -->
+    <section id="casos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Casos de Éxito Reales</h2>
+                <p>Resultados medibles para negocios como el tuyo.</p>
+            </div>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-icon">🏢</div>
+                    <div class="case-metric">+180%</div>
+                    <div class="case-text">Aumento en consultas calificadas en 60 días</div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🛍️</div>
+                    <div class="case-metric">+3.2x</div>
+                    <div class="case-text">Más conversiones desde redes sociales</div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🎓</div>
+                    <div class="case-metric">+240%</div>
+                    <div class="case-text">Incremento en inscripciones a cursos</div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🏥</div>
+                    <div class="case-metric">+150%</div>
+                    <div class="case-text">Más agendamientos de citas</div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🔧</div>
+                    <div class="case-metric">-95%</div>
+                    <div class="case-text">Reducción en tiempo de respuesta</div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🍽️</div>
+                    <div class="case-metric">+210%</div>
+                    <div class="case-text">Aumento en pedidos online</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS / 5 RAZONES -->
+    <section style="background: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2>5 Razones para Trabajar con Nosotros</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <div class="benefit-title">Enfoque en Conversión</div>
+                    <div class="benefit-desc">Diseño para que el visitante actúe.</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📱</div>
+                    <div class="benefit-title">100% Responsive</div>
+                    <div class="benefit-desc">Perfecto en celular, tablet y desktop.</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <div class="benefit-title">Velocidad Optimizada</div>
+                    <div class="benefit-desc">Sitios rápidos que Google ama.</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔒</div>
+                    <div class="benefit-title">Seguridad</div>
+                    <div class="benefit-desc">SSL incluido y datos protegidos.</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">👥</div>
+                    <div class="benefit-title">Soporte Real</div>
+                    <div class="benefit-desc">Personas reales, no bots.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANES DE PRECIOS -->
+    <section class="plans-section" id="planes">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Planes</h2>
+                <p>Transparencia total, sin costos ocultos.</p>
+            </div>
+            <div class="plans-grid">
+                <!-- LANDING START -->
+                <div class="plan-card">
+                    <h3 class="plan-name">Landing Start</h3>
+                    <div class="plan-price">$450.000 <span>/pago único</span></div>
+                    <div class="plan-maintenance">Mantenimiento: $45.000/mes</div>
+                    <ul class="plan-features">
+                        <li>5 secciones optimizadas</li>
+                        <li>WordPress incluido</li>
+                        <li>3 correos corporativos</li>
+                        <li>Optimizado para móvil</li>
+                        <li>SSL Certificado</li>
+                        <li>Entrega: 7-10 días</li>
+                    </ul>
+                    <a href="#contacto" class="plan-cta">💳 Pagar Implementación</a>
+                </div>
+
+                <!-- LANDING PRO (DESTACADO) -->
+                <div class="plan-card featured">
+                    <div class="badge-popular">MÁS POPULAR</div>
+                    <h3 class="plan-name">Landing Pro</h3>
+                    <div class="plan-price">$850.000 <span>/pago único</span></div>
+                    <div class="plan-maintenance">Mantenimiento: $65.000/mes</div>
+                    <ul class="plan-features">
+                        <li><strong>Todo lo del Plan Start +</strong></li>
+                        <li>Editor Pro personalizado</li>
+                        <li>Diseño 100% a medida</li>
+                        <li>10 correos corporativos</li>
+                        <li>Velocidad Ultra optimizada</li>
+                        <li>Soporte prioritario</li>
+                        <li>Entrega: 7-10 días</li>
+                    </ul>
+                    <a href="#contacto" class="plan-cta">💳 Pagar Implementación</a>
+                </div>
+
+                <!-- LANDING ENTERPRISE -->
+                <div class="plan-card">
+                    <h3 class="plan-name">Landing Enterprise</h3>
+                    <div class="plan-price">$1.500.000 <span>/pago único</span></div>
+                    <div class="plan-maintenance">Mantenimiento: $120.000/mes</div>
+                    <ul class="plan-features">
+                        <li><strong>Todo lo del Plan Pro +</strong></li>
+                        <li>Funnel de Ventas completo</li>
+                        <li>Copywriting profesional</li>
+                        <li>Integración con CRM</li>
+                        <li>Analytics avanzado</li>
+                        <li>Consultoría estratégica</li>
+                        <li>Entrega: 10-20 días</li>
+                    </ul>
+                    <a href="#contacto" class="plan-cta">💳 Pagar Implementación</a>
+                </div>
+            </div>
+            <p class="plans-note">
+                ⏱️ Respuesta: 24-72 horas • 🔄 Mantenimiento opcional • 💳 Pagos procesados por Flow.cl
+            </p>
+        </div>
+    </section>
+
+    <!-- BANNER PERSONALIZADO -->
+    <div class="container">
+        <div class="custom-banner">
+            <h3>¿Necesitas un plan personalizado?</h3>
+            <p>Cada negocio es único. Si tus objetivos no encajan en nuestros planes, creamos una solución 100% a tu medida.</p>
+            <a href="https://wa.me/56927133000" target="_blank" class="btn-whatsapp">
+                💬 Hablemos por WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- METODOLOGÍA -->
+    <section id="metodologia">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cómo Trabajamos</h2>
+            </div>
+            <div class="methodology-steps">
+                <div>
+                    <div class="step-number">1</div>
+                    <div class="step-title">Reunión Inicial</div>
+                    <div class="step-desc">Entendemos tu negocio y objetivos.</div>
+                </div>
+                <div>
+                    <div class="step-number">2</div>
+                    <div class="step-title">Diseño</div>
+                    <div class="step-desc">Creamos el plano digital enfocado en conversión.</div>
+                </div>
+                <div>
+                    <div class="step-number">3</div>
+                    <div class="step-title">Desarrollo</div>
+                    <div class="step-desc">Construimos con tecnología rápida y segura.</div>
+                </div>
+                <div>
+                    <div class="step-number">4</div>
+                    <div class="step-title">Lanzamiento</div>
+                    <div class="step-desc">Publicamos y configuramos todo.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <section class="contact-section" id="contacto">
+        <div class="container">
+            <div class="section-title">
+                <h2>¿Listo para atraer más clientes?</h2>
+                <p>Rellena este formulario y recibe una propuesta personalizada en menos de 24 horas.</p>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre o empresa">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="tu@empresa.com">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="+56 9 ...">
+                </div>
+                <div class="form-group">
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" name="asunto" placeholder="¿En qué podemos ayudarte?">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje *</label>
+                    <textarea id="mensaje" name="mensaje" required placeholder="Cuéntanos sobre tu proyecto..."></textarea>
+                </div>
+                <button type="submit" class="form-submit">🚀 Enviar Solicitud</button>
+                <p class="form-note">🔒 Tus datos están seguros • 📧 Respuesta en 24-72 horas</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>🚀 MD Landing Page</h3>
+                <p>Expertos en construcción digital que convierte visitantes en clientes reales.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#casos">Casos de Éxito</a></li>
+                    <li><a href="#planes">Planes</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="/terminos">Términos</a></li>
+                    <li><a href="/privacidad">Privacidad</a></li>
+                    <li><a href="/cookies">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-payments">
+            <p>Pagos procesados por Flow.cl</p>
+            <div class="payment-methods">
+                <span class="payment-badge">💳 Tarjetas</span>
+                <span class="payment-badge">🏦 Webpay</span>
+                <span class="payment-badge">🔄 Transferencia</span>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 MD Landing Page. Santiago de Chile • Todos los derechos reservados
+        </div>
+    </footer>
+
+    <!-- ✅ SCRIPT PARA ENVIAR FORMULARIO AL WEBHOOK DE MAKE -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Agregar timestamp y origen
+            data.timestamp = new Date().toISOString();
+            data.origen = 'MD Landing Page - Netlify';
+            
+            try {
+                const response = await fetch('https://hook.us2.make.com/7vwqa3sk6o2wg659few2h2uqznc8to2x', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    alert('✅ ¡Solicitud enviada con éxito! Te contactaremos en menos de 24 horas.');
+                    this.reset();
+                } else {
+                    alert('⚠️ Hubo un problema al enviar. Por favor, contáctanos por WhatsApp.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('⚠️ Error de conexión. Por favor, intenta nuevamente o escríbenos por WhatsApp.');
+            }
+        });
+    </script>
+
+</body>
+</html>
